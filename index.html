@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>اختبار اللغة الإنجليزية - التحضيري (الروضة)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #e0f2fe;
+      --bg-mid: #fef9c3;
+      --bg-bot: #fce7f3;
+      --primary: #ff6b9d;
+      --primary-dark: #e11d74;
+      --secondary: #38bdf8;
+      --secondary-dark: #0284c7;
+      --purple: #8b5cf6;
+      --purple-dark: #6d28d9;
+      --mint: #22c55e;
+      --mint-dark: #15803d;
+      --mint-bg: #dcfce7;
+      --yellow: #fbbf24;
+      --yellow-dark: #d97706;
+      --orange: #fb923c;
+      --error: #ef4444;
+      --error-bg: #fee2e2;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input {
+      user-select: text;
+    }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(160deg, var(--bg-top) 0%, #fffbeb 52%, var(--bg-bot) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px 28px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Cute floating background decorations */
+    .bg-deco {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      font-size: 2.2rem;
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    .deco-1 { top: 6%; right: 6%; animation-delay: 0s; }
+    .deco-2 { top: 14%; left: 7%; animation-delay: 1.5s; font-size: 1.8rem; }
+    .deco-3 { bottom: 10%; right: 8%; animation-delay: 3s; font-size: 2rem; }
+    .deco-4 { bottom: 16%; left: 6%; animation-delay: 4.2s; font-size: 1.7rem; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(8deg); }
+    }
+
+    .app-wrap {
+      width: 100%;
+      max-width: 580px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 30px;
+      padding: 26px 20px;
+      box-shadow: 0 16px 40px rgba(100, 116, 139, 0.14), 0 6px 0 rgba(255, 107, 157, 0.16);
+      border: 3px solid #ffffff;
+      animation: popIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes bouncePop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+
+    .shake {
+      animation: shake 0.38s ease !important;
+    }
+
+    .bounce-pop {
+      animation: bouncePop 0.35s ease !important;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Welcome Screen */
+    .welcome-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, #fef08a, #fde68a);
+      color: #92400e;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 10px rgba(251, 191, 36, 0.25);
+    }
+
+    .mascot-circle {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fce7f3, #e0f2fe);
+      border: 4px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .welcome-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .welcome-title {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--purple-dark);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .welcome-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .input-box {
+      margin-bottom: 18px;
+    }
+
+    .input-label {
+      display: block;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 18px;
+      border: 3px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #f8fafc;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .name-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 5px rgba(255, 107, 157, 0.16);
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 6px;
+      min-height: 22px;
+    }
+
+    /* Tactile 3D-style Kids Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 20px;
+      padding: 15px 20px;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.12s ease, filter 0.18s ease, box-shadow 0.12s ease;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+    }
+
+    .btn-pink {
+      background: linear-gradient(180deg, #ff7eb3 0%, var(--primary) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 var(--primary-dark), 0 10px 20px rgba(225, 29, 116, 0.25);
+    }
+
+    .btn-pink:active {
+      box-shadow: 0 2px 0 var(--primary-dark);
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 #1d4ed8, 0 10px 20px rgba(37, 99, 235, 0.24);
+    }
+
+    .btn-blue:active {
+      box-shadow: 0 2px 0 #1d4ed8;
+    }
+
+    .btn-mint {
+      background: linear-gradient(180deg, #4ade80 0%, var(--mint) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 0 var(--mint-dark), 0 10px 20px rgba(21, 128, 61, 0.24);
+    }
+
+    .btn-mint:active {
+      box-shadow: 0 2px 0 var(--mint-dark);
+    }
+
+    .btn-soft {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 4px 0 #cbd5e1;
+    }
+
+    .btn-soft:active {
+      box-shadow: 0 1px 0 #cbd5e1;
+    }
+
+    .teacher-credit {
+      margin-top: 24px;
+      padding: 16px 18px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #fdf2f8 0%, #ede9fe 50%, #e0f2fe 100%);
+      border: 3px solid #f9a8d4;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.14);
+      text-align: center;
+    }
+
+    .teacher-credit-label {
+      display: block;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #6d28d9;
+      margin-bottom: 4px;
+    }
+
+    .teacher-credit-name {
+      display: block;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #be185d;
+      line-height: 1.3;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Top Bar inside Quiz */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .kid-chip {
+      background: #fdf2f8;
+      color: #be185d;
+      border: 2px solid #fbcfe8;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      max-width: 175px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .stage-chip {
+      background: #ede9fe;
+      color: var(--purple-dark);
+      border: 2px solid #ddd6fe;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .sound-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .sound-btn.muted {
+      opacity: 0.55;
+      background: #f1f5f9;
+    }
+
+    /* Cute rainbow progress bar */
+    .progress-bar-wrap {
+      width: 100%;
+      height: 14px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ff6b9d, #fbbf24, #38bdf8, #4ade80);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage-title-box {
+      text-align: center;
+      background: linear-gradient(135deg, #f0f9ff, #fdf4ff);
+      border: 2px solid #e0e7ff;
+      border-radius: 20px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .stage-title-ar {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--purple-dark);
+      margin-bottom: 2px;
+    }
+
+    .stage-title-en {
+      font-family: 'Fredoka', 'Segoe UI', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--secondary-dark);
+      direction: ltr;
+    }
+
+    .helper-toast {
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      animation: popIn 0.25s ease;
+    }
+
+    .helper-toast.good {
+      background: var(--mint-bg);
+      color: #166534;
+      border: 2px solid #86efac;
+    }
+
+    .helper-toast.try {
+      background: #fef3c7;
+      color: #92400e;
+      border: 2px solid #fcd34d;
+    }
+
+    /* Stage 1: Letter Matching */
+    .match-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      direction: ltr;
+      margin-bottom: 18px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .col-heading {
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .letter-tile {
+      height: 76px;
+      border-radius: 22px;
+      border: 3px solid #cbd5e1;
+      background: #ffffff;
+      box-shadow: 0 5px 0 #cbd5e1;
+      font-family: 'Fredoka', 'Segoe UI', sans-serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: all 0.18s ease;
+    }
+
+    .letter-tile.capital {
+      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+      border-color: #93c5fd;
+      box-shadow: 0 5px 0 #60a5fa;
+      color: #1d4ed8;
+    }
+
+    .letter-tile.small {
+      background: linear-gradient(180deg, #ffffff 0%, #fdf2f8 100%);
+      border-color: #f9a8d4;
+      box-shadow: 0 5px 0 #f472b6;
+      color: #be185d;
+    }
+
+    .letter-tile.selected {
+      transform: scale(1.06);
+      border-color: #f59e0b;
+      background: #fef3c7;
+      box-shadow: 0 5px 0 #d97706, 0 0 0 5px rgba(251, 191, 36, 0.35);
+    }
+
+    .letter-tile.matched {
+      border-color: var(--mint);
+      background: var(--mint-bg);
+      color: #15803d;
+      box-shadow: 0 4px 0 #4ade80;
+      cursor: default;
+    }
+
+    .match-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--mint);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.3);
+    }
+
+    /* Stage 2: Picture-Word Matching */
+    .pic-match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      direction: ltr;
+      margin-bottom: 18px;
+    }
+
+    .pic-card {
+      height: 82px;
+      border-radius: 20px;
+      border: 3px solid #bfdbfe;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      box-shadow: 0 5px 0 #93c5fd;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      position: relative;
+      transition: all 0.18s ease;
+    }
+
+    .word-card {
+      height: 82px;
+      border-radius: 20px;
+      border: 3px solid #ddd6fe;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+      box-shadow: 0 5px 0 #c4b5fd;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', 'Segoe UI', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #5b21b6;
+      position: relative;
+      transition: all 0.18s ease;
+    }
+
+    .pic-card.selected, .word-card.selected {
+      transform: scale(1.05);
+      border-color: #f59e0b;
+      background: #fef3c7;
+      box-shadow: 0 5px 0 #d97706, 0 0 0 5px rgba(251, 191, 36, 0.35);
+    }
+
+    .pic-card.matched, .word-card.matched {
+      border-color: var(--mint);
+      background: var(--mint-bg);
+      color: #166534;
+      box-shadow: 0 4px 0 #4ade80;
+      cursor: default;
+    }
+
+    /* Stage 3: Count and Choose */
+    .count-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .count-card {
+      background: #f8fafc;
+      border: 3px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 14px 12px;
+      transition: all 0.25s ease;
+    }
+
+    .count-card.solved {
+      background: var(--mint-bg);
+      border-color: #4ade80;
+    }
+
+    .count-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .shapes-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      direction: ltr;
+    }
+
+    .shape-item {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s ease, border-color 0.2s;
+    }
+
+    .shape-item:active {
+      transform: scale(0.92);
+    }
+
+    .shape-item.counted {
+      border-color: #fbbf24;
+      background: #fffbeb;
+    }
+
+    .shape-num-tag {
+      position: absolute;
+      top: -7px;
+      right: -7px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #f59e0b;
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .num-choices {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      direction: ltr;
+    }
+
+    .num-btn {
+      height: 46px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      box-shadow: 0 4px 0 #cbd5e1;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .num-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #cbd5e1;
+    }
+
+    .num-btn.correct {
+      background: var(--mint);
+      border-color: var(--mint-dark);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--mint-dark);
+    }
+
+    .num-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Stage 4: Missing Letter */
+    .missing-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .missing-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 3px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 18px 14px;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .missing-card.solved {
+      background: var(--mint-bg);
+      border-color: #4ade80;
+    }
+
+    .missing-pic {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 12px;
+      border-radius: 24px;
+      background: #fffbeb;
+      border: 3px solid #fde68a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .word-pattern {
+      direction: ltr;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .missing-slot {
+      width: 54px;
+      height: 58px;
+      border-radius: 16px;
+      border: 3px dashed var(--primary);
+      background: #fdf2f8;
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+    }
+
+    .missing-slot.filled {
+      border-style: solid;
+      border-color: var(--mint);
+      background: #ffffff;
+      color: var(--mint-dark);
+    }
+
+    .letter-choices {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      direction: ltr;
+    }
+
+    .choice-letter-btn {
+      height: 56px;
+      border-radius: 16px;
+      border: 3px solid #c4b5fd;
+      background: #ffffff;
+      box-shadow: 0 5px 0 #a78bfa;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--purple-dark);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-letter-btn.correct {
+      background: var(--mint);
+      border-color: var(--mint-dark);
+      box-shadow: 0 4px 0 var(--mint-dark);
+      color: #ffffff;
+    }
+
+    .choice-letter-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: 0 4px 0 #fca5a5;
+      color: var(--error);
+    }
+
+    /* Stage 5: Colour the Cars */
+    .palette-box {
+      background: #fffbeb;
+      border: 3px solid #fde68a;
+      border-radius: 22px;
+      padding: 12px 10px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .palette-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 10px;
+    }
+
+    .palette-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .paint-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 4px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.18);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .paint-btn.active {
+      transform: scale(1.18) translateY(-4px);
+      box-shadow: 0 0 0 4px #1e293b, 0 8px 18px rgba(15, 23, 42, 0.28);
+    }
+
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      direction: ltr;
+      margin-bottom: 18px;
+    }
+
+    .car-card {
+      background: #ffffff;
+      border: 3px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 12px 10px 10px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 5px 0 #e2e8f0;
+      transition: all 0.2s ease;
+    }
+
+    .car-card:last-child {
+      grid-column: 1 / -1;
+      max-width: 260px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .car-card:hover:not(.painted) {
+      border-color: var(--secondary);
+      transform: translateY(-2px);
+    }
+
+    .car-card.painted {
+      border-color: var(--mint);
+      background: var(--mint-bg);
+      box-shadow: 0 4px 0 #4ade80;
+      cursor: default;
+    }
+
+    .car-svg-wrap {
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .car-label {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Result Screen */
+    .result-img-wrap {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 3px solid #fde68a;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+      margin-bottom: 16px;
+      background: #ffffff;
+    }
+
+    .result-img-preview {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+
+    .share-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toast {
+      text-align: center;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #166534;
+      background: var(--mint-bg);
+      border: 2px solid #86efac;
+      padding: 10px 14px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+
+    /* Confetti Layer */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    @media (max-width: 440px) {
+      .card {
+        padding: 20px 14px;
+        border-radius: 24px;
+      }
+      .welcome-title { font-size: 1.55rem; }
+      .teacher-credit-name { font-size: 1.38rem; }
+      .letter-tile { height: 68px; font-size: 2rem; }
+      .pic-card, .word-card { height: 74px; }
+      .word-card { font-size: 1.25rem; }
+      .shape-item { width: 38px; height: 38px; }
+      .num-btn { height: 42px; font-size: 1.1rem; }
+      .paint-btn { width: 48px; height: 48px; }
+      .kid-chip { max-width: 128px; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-deco deco-1">⭐</div>
+  <div class="bg-deco deco-2">☁️</div>
+  <div class="bg-deco deco-3">🌈</div>
+  <div class="bg-deco deco-4">🎈</div>
+
+  <canvas id="confetti-canvas" class="hidden"></canvas>
+
+  <div class="app-wrap">
+    <!-- Start Screen -->
+    <section id="start-screen" class="card">
+      <div class="welcome-header">
+        <div class="mascot-circle" aria-hidden="true">
+          <svg width="74" height="74" viewBox="0 0 80 80" fill="none">
+            <circle cx="40" cy="40" r="34" fill="#FDE68A" stroke="#F59E0B" stroke-width="3"/>
+            <path d="M40 12L46.5 25.5L61.5 27.5L50.5 38L53.2 53L40 45.8L26.8 53L29.5 38L18.5 27.5L33.5 25.5L40 12Z" fill="#FBBF24" stroke="#D97706" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="34" cy="36" r="2.6" fill="#1E293B"/>
+            <circle cx="46" cy="36" r="2.6" fill="#1E293B"/>
+            <path d="M35 42C37 45 43 45 45 42" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="29" cy="40" r="3" fill="#FDA4AF" opacity="0.8"/>
+            <circle cx="51" cy="40" r="3" fill="#FDA4AF" opacity="0.8"/>
+          </svg>
+        </div>
+        <div class="welcome-badge">🎨 مرحلة التحضيري (الروضة) • اللغة الإنجليزية</div>
+        <h1 class="welcome-title">امتحان الأبطال الصغار</h1>
+        <p class="welcome-sub">اختبار ممتع ولطيف في الحروف، الصور، الأرقام والألوان!</p>
+      </div>
+
+      <div class="input-box">
+        <label class="input-label" for="student-name">🌟 اسم البطل / البطلة</label>
+        <input
+          type="text"
+          id="student-name"
+          class="name-input"
+          placeholder="اكتب اسمك الجميل هنا..."
+          autocomplete="name"
+          maxlength="35"
+        />
+        <div id="name-error" class="error-msg"></div>
+      </div>
+
+      <button id="start-btn" class="btn btn-pink" type="button">هيا نبدأ الاختبار! 🚀</button>
+
+      <div class="teacher-credit">
+        <span class="teacher-credit-label">✨ إعداد المعلمة ✨</span>
+        <span class="teacher-credit-name">شيرين الجمعة</span>
+      </div>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quiz-screen" class="card hidden">
+      <div class="top-bar">
+        <span id="kid-name-chip" class="kid-chip"></span>
+        <span id="stage-chip" class="stage-chip">المرحلة 1 من 5</span>
+        <button id="sound-btn" class="sound-btn" type="button" aria-label="تشغيل أو كتم الصوت">🔊</button>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div id="progress-fill" class="progress-bar-fill" style="width: 20%;"></div>
+      </div>
+
+      <div class="stage-title-box">
+        <div id="stage-title-ar" class="stage-title-ar"></div>
+        <div id="stage-title-en" class="stage-title-en"></div>
+      </div>
+
+      <div id="helper-toast" class="helper-toast hidden"></div>
+
+      <div id="stage-body"></div>
+
+      <button id="next-stage-btn" class="btn btn-mint hidden" type="button">المرحلة التالية ⬅️</button>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="result-screen" class="card hidden">
+      <div class="result-img-wrap">
+        <img id="result-img-preview" class="result-img-preview" alt="شهادة نتيجة الاختبار" />
+      </div>
+
+      <div id="share-toast" class="toast hidden"></div>
+
+      <div class="share-stack">
+        <button id="share-img-btn" class="btn btn-pink" type="button">مشاركة النتيجة كصورة 📤</button>
+        <button id="download-img-btn" class="btn btn-blue" type="button">حفظ صورة النتيجة 💾</button>
+        <button id="restart-btn" class="btn btn-soft" type="button">إعادة الاختبار من جديد 🔄</button>
+      </div>
+    </section>
+  </div>
+
+  <canvas id="result-canvas" width="1080" height="1080" class="hidden"></canvas>
+
+  <script>
+    /* ========= Cute Custom SVG Illustrations ========= */
+    const SVGS = {
+      key: `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+        <circle cx="22" cy="24" r="13" fill="#FDE047" stroke="#CA8A04" stroke-width="3.5"/>
+        <circle cx="22" cy="24" r="5" fill="#FFFFFF" stroke="#CA8A04" stroke-width="2.5"/>
+        <path d="M32 32L54 54" stroke="#CA8A04" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M32 32L54 54" stroke="#FACC15" stroke-width="3" stroke-linecap="round"/>
+        <path d="M44 44L49 39M49 49L55 43" stroke="#CA8A04" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>`,
+
+      lemon: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+        <ellipse cx="28" cy="36" rx="18" ry="14" transform="rotate(-20 28 36)" fill="#FDE047" stroke="#CA8A04" stroke-width="3"/>
+        <path d="M12 29C14 23 20 21 24 22" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="22" cy="18" rx="8" ry="4.5" transform="rotate(-25 22 18)" fill="#4ADE80" stroke="#16A34A" stroke-width="2.5"/>
+        <circle cx="44" cy="42" r="13" fill="#FEF08A" stroke="#CA8A04" stroke-width="2.8"/>
+        <circle cx="44" cy="42" r="9.5" fill="#FDE047" stroke="#EAB308" stroke-width="1.5"/>
+        <path d="M44 33V51M35 42H53M38 36L50 48M50 36L38 48" stroke="#FFFFFF" stroke-width="2"/>
+      </svg>`,
+
+      girl: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+        <circle cx="14" cy="30" r="8" fill="#92400E"/>
+        <circle cx="50" cy="30" r="8" fill="#92400E"/>
+        <circle cx="18" cy="23" r="4" fill="#F472B6"/>
+        <circle cx="46" cy="23" r="4" fill="#F472B6"/>
+        <circle cx="32" cy="33" r="18" fill="#FED7AA" stroke="#EA580C" stroke-width="2.5"/>
+        <path d="M14 30C15 17 24 12 32 12C40 12 49 17 50 30C45 24 38 22 32 23C26 22 19 24 14 30Z" fill="#92400E"/>
+        <circle cx="25.5" cy="34" r="2.6" fill="#1E293B"/>
+        <circle cx="38.5" cy="34" r="2.6" fill="#1E293B"/>
+        <circle cx="21" cy="39" r="3" fill="#FDA4AF"/>
+        <circle cx="43" cy="39" r="3" fill="#FDA4AF"/>
+        <path d="M27 41C29 44.5 35 44.5 37 41" stroke="#BE123C" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M22 50H42L45 59H19L22 50Z" fill="#EC4899" stroke="#BE185D" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>`,
+
+      hand: `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+        <path d="M22 32V16C22 13.8 23.8 12 26 12C28.2 12 30 13.8 30 16V28" fill="#FED7AA" stroke="#C2410C" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M30 28V12C30 9.8 31.8 8 34 8C36.2 8 38 9.8 38 12V28" fill="#FED7AA" stroke="#C2410C" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M38 28V15C38 12.8 39.8 11 42 11C44.2 11 46 12.8 46 15V31" fill="#FED7AA" stroke="#C2410C" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M46 31V22C46 20 47.6 18.5 49.5 18.5C51.4 18.5 53 20 53 22V38C53 48 45.5 55 35 55H31C22 55 15 48 13 39L10.5 31.5C9.8 29.5 10.9 27.3 12.9 26.7C14.8 26.1 16.8 27.1 17.6 28.9L22 37" fill="#FED7AA" stroke="#C2410C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+
+      icecream: `<svg width="62" height="62" viewBox="0 0 64 64" fill="none">
+        <path d="M21 32L32 58L43 32H21Z" fill="#FBBF24" stroke="#B45309" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M24 39L39 39M27 46L37 46" stroke="#D97706" stroke-width="2"/>
+        <circle cx="24" cy="27" r="10" fill="#F9A8D4" stroke="#DB2777" stroke-width="2.5"/>
+        <circle cx="40" cy="27" r="10" fill="#BAE6FD" stroke="#0284C7" stroke-width="2.5"/>
+        <circle cx="32" cy="18" r="10.5" fill="#FEF08A" stroke="#CA8A04" stroke-width="2.5"/>
+        <circle cx="32" cy="8" r="4" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>
+      </svg>`,
+
+      star: `<svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+        <path d="M16 3L19.8 11.1L28.8 12.2L22.2 18.4L23.9 27.3L16 22.9L8.1 27.3L9.8 18.4L3.2 12.2L12.2 11.1L16 3Z" fill="#FDE047" stroke="#CA8A04" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>`,
+
+      triangle: `<svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+        <path d="M16 5L28 26H4L16 5Z" fill="#FDA4AF" stroke="#E11D48" stroke-width="2.4" stroke-linejoin="round"/>
+      </svg>`,
+
+      square: `<svg width="25" height="25" viewBox="0 0 32 32" fill="none">
+        <rect x="5" y="5" width="22" height="22" rx="4" fill="#7DD3FC" stroke="#0284C7" stroke-width="2.4"/>
+      </svg>`,
+
+      circle: `<svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="16" r="11" fill="#C4B5FD" stroke="#7C3AED" stroke-width="2.4"/>
+      </svg>`,
+
+      flower: `<svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+        <circle cx="16" cy="8" r="5" fill="#F9A8D4" stroke="#DB2777" stroke-width="1.8"/>
+        <circle cx="24" cy="14" r="5" fill="#F9A8D4" stroke="#DB2777" stroke-width="1.8"/>
+        <circle cx="21" cy="23" r="5" fill="#F9A8D4" stroke="#DB2777" stroke-width="1.8"/>
+        <circle cx="11" cy="23" r="5" fill="#F9A8D4" stroke="#DB2777" stroke-width="1.8"/>
+        <circle cx="8" cy="14" r="5" fill="#F9A8D4" stroke="#DB2777" stroke-width="1.8"/>
+        <circle cx="16" cy="16" r="4.5" fill="#FDE047" stroke="#CA8A04" stroke-width="1.8"/>
+      </svg>`
+    };
+
+    function getCarSvg(fillHex) {
+      const bodyFill = fillHex || "#FFFFFF";
+      const strokeCol = fillHex ? "#1E293B" : "#64748B";
+      const dash = fillHex ? "" : 'stroke-dasharray="4 3"';
+      return `<svg width="118" height="68" viewBox="0 0 120 70" fill="none">
+        <path d="M18 46V37C18 33 21 30 26 29L35 16C39 11 45 9 52 9H72C79 9 85 12 89 18L97 29C104 30 109 34 109 41V48C109 51 106 53 103 53H22C19 53 18 50 18 46Z" fill="${bodyFill}" stroke="${strokeCol}" stroke-width="3.2" ${dash} stroke-linejoin="round"/>
+        <path d="M40 28L46 16H60V28H40Z" fill="#E0F2FE" stroke="#475569" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M65 28V16H74C78 16 81 18 83 21L88 28H65Z" fill="#E0F2FE" stroke="#475569" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="101" cy="39" r="3.5" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.8"/>
+        <circle cx="37" cy="53" r="10.5" fill="#334155" stroke="#0F172A" stroke-width="2.5"/>
+        <circle cx="37" cy="53" r="4.5" fill="#CBD5E1"/>
+        <circle cx="87" cy="53" r="10.5" fill="#334155" stroke="#0F172A" stroke-width="2.5"/>
+        <circle cx="87" cy="53" r="4.5" fill="#CBD5E1"/>
+      </svg>`;
+    }
+
+    /* ========= Exam Data (Exact Worksheet Content) ========= */
+    const TOTAL_ITEMS = 20;
+
+    const STAGE_INFO = [
+      { ar: "المرحلة 1: وصّل الحرف الكبير بالحرف الصغير", en: "Match: Capital & Small Letters" },
+      { ar: "المرحلة 2: وصّل كل صورة بالكلمة المناسبة", en: "Match: Pictures & Words" },
+      { ar: "المرحلة 3: عُدّ الأشكال واختر الرقم الصحيح", en: "Count and choose the number" },
+      { ar: "المرحلة 4: اختر الحرف الناقص لكل كلمة", en: "Choose the missing letter" },
+      { ar: "المرحلة 5: اختر اللون ثم لوّن السيارة المناسبة", en: "Colour the cars" }
+    ];
+
+    const STAGE1_LEFT = ["G", "H", "I"];
+    const STAGE1_RIGHT = ["h", "i", "g"];
+
+    const STAGE2_PICS = [
+      { id: "key", svg: SVGS.key },
+      { id: "lemon", svg: SVGS.lemon },
+      { id: "girl", svg: SVGS.girl },
+      { id: "hand", svg: SVGS.hand },
+      { id: "icecream", svg: SVGS.icecream }
+    ];
+
+    const STAGE2_WORDS = [
+      { id: "girl", label: "girl" },
+      { id: "hand", label: "hand" },
+      { id: "key", label: "key" },
+      { id: "icecream", label: "ice cream" },
+      { id: "lemon", label: "lemon" }
+    ];
+
+    const STAGE3_ROWS = [
+      { id: "stars", shape: "star", count: 6, label: "النجوم" },
+      { id: "triangles", shape: "triangle", count: 6, label: "المثلثات" },
+      { id: "squares", shape: "square", count: 7, label: "المربعات" },
+      { id: "circles", shape: "circle", count: 8, label: "الدوائر" },
+      { id: "flowers", shape: "flower", count: 10, label: "الزهور" }
+    ];
+    const COUNT_NUMBERS = [5, 6, 7, 8, 9, 10];
+
+    const STAGE4_ITEMS = [
+      { id: "key", svg: SVGS.key, suffix: "ey", answer: "k", choices: ["k", "g", "h", "i"] },
+      { id: "lemon", svg: SVGS.lemon, suffix: "emon", answer: "l", choices: ["l", "k", "h", "g"] }
+    ];
+
+    const STAGE5_COLORS = [
+      { id: "orange", label: "orange", hex: "#FB923C" },
+      { id: "red", label: "red", hex: "#EF4444" },
+      { id: "blue", label: "blue", hex: "#3B82F6" },
+      { id: "green", label: "green", hex: "#22C55E" },
+      { id: "yellow", label: "yellow", hex: "#FACC15" }
+    ];
+
+    /* ========= State ========= */
+    let studentName = "";
+    let currentStage = 0; // 0..4
+    let score = 0;
+    let mistakeKeys = new Set();
+    let soundEnabled = true;
+    let audioCtx = null;
+    let resultBlob = null;
+    let resultDataUrl = "";
+    let confettiAnimId = null;
+
+    /* DOM Elements */
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    const nameInput = document.getElementById("student-name");
+    const nameError = document.getElementById("name-error");
+    const startBtn = document.getElementById("start-btn");
+
+    const kidNameChip = document.getElementById("kid-name-chip");
+    const stageChip = document.getElementById("stage-chip");
+    const soundBtn = document.getElementById("sound-btn");
+    const progressFill = document.getElementById("progress-fill");
+    const stageTitleAr = document.getElementById("stage-title-ar");
+    const stageTitleEn = document.getElementById("stage-title-en");
+    const helperToast = document.getElementById("helper-toast");
+    const stageBody = document.getElementById("stage-body");
+    const nextStageBtn = document.getElementById("next-stage-btn");
+
+    const resultCanvas = document.getElementById("result-canvas");
+    const resultImgPreview = document.getElementById("result-img-preview");
+    const shareToast = document.getElementById("share-toast");
+    const shareImgBtn = document.getElementById("share-img-btn");
+    const downloadImgBtn = document.getElementById("download-img-btn");
+    const restartBtn = document.getElementById("restart-btn");
+    const confettiCanvas = document.getElementById("confetti-canvas");
+
+    /* ========= Sound Effects (Cute & Friendly, No Speech) ========= */
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playNote(freq, start, dur, type = "sine", vol = 0.2) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.exponentialRampToValueAtTime(vol, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + dur + 0.02);
+    }
+
+    function playPopSound(step = 0) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const scale = [392, 440, 493.88, 523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77];
+      const f = scale[step % scale.length];
+      playNote(f, ctx.currentTime, 0.11, "sine", 0.16);
+    }
+
+    function playCorrectSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+      playNote(523.25, t, 0.12, "sine", 0.22);
+      playNote(659.25, t + 0.09, 0.14, "sine", 0.22);
+      playNote(783.99, t + 0.18, 0.24, "sine", 0.24);
+    }
+
+    function playWrongSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+      playNote(310, t, 0.14, "triangle", 0.2);
+      playNote(235, t + 0.12, 0.22, "triangle", 0.2);
+    }
+
+    function playStageClearSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+      playNote(523.25, t, 0.11, "sine", 0.2);
+      playNote(659.25, t + 0.09, 0.11, "sine", 0.2);
+      playNote(783.99, t + 0.18, 0.13, "sine", 0.22);
+      playNote(1046.5, t + 0.28, 0.34, "sine", 0.24);
+    }
+
+    function showHelper(msg, kind = "good") {
+      helperToast.textContent = msg;
+      helperToast.className = `helper-toast ${kind}`;
+      clearTimeout(showHelper._timer);
+      if (kind === "try") {
+        showHelper._timer = setTimeout(() => {
+          helperToast.classList.add("hidden");
+        }, 2200);
+      }
+    }
+
+    function hideHelper() {
+      helperToast.className = "helper-toast hidden";
+    }
+
+    function markSolved(itemKey) {
+      if (!mistakeKeys.has(itemKey)) {
+        score++;
+      }
+    }
+
+    function markMistake(itemKey) {
+      mistakeKeys.add(itemKey);
+    }
+
+    function triggerShake(el) {
+      el.classList.remove("shake");
+      void el.offsetWidth;
+      el.classList.add("shake");
+    }
+
+    /* ========= Quiz Flow ========= */
+    function startQuiz() {
+      const val = nameInput.value.trim();
+      if (!val) {
+        nameError.textContent = "يرجى كتابة اسم الطفل أولاً للبدء 🌟";
+        nameInput.focus();
+        return;
+      }
+      getAudioCtx();
+      nameError.textContent = "";
+      studentName = val;
+      currentStage = 0;
+      score = 0;
+      mistakeKeys = new Set();
+
+      kidNameChip.textContent = "🌟 " + studentName;
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+
+      renderStage();
+    }
+
+    function renderStage() {
+      hideHelper();
+      nextStageBtn.classList.add("hidden");
+      nextStageBtn.textContent = currentStage === 4 ? "عرض شهادة النتيجة 🏆" : "المرحلة التالية ⬅️";
+
+      stageChip.textContent = `المرحلة ${currentStage + 1} من 5`;
+      progressFill.style.width = `${((currentStage + 1) / 5) * 100}%`;
+      stageTitleAr.textContent = STAGE_INFO[currentStage].ar;
+      stageTitleEn.textContent = STAGE_INFO[currentStage].en;
+
+      stageBody.innerHTML = "";
+
+      if (currentStage === 0) renderStage1();
+      else if (currentStage === 1) renderStage2();
+      else if (currentStage === 2) renderStage3();
+      else if (currentStage === 3) renderStage4();
+      else if (currentStage === 4) renderStage5();
+    }
+
+    function completeStage() {
+      playStageClearSound();
+      showHelper("رائع جداً! أكملت هذه المرحلة بنجاح 🎉⭐", "good");
+      nextStageBtn.classList.remove("hidden");
+      nextStageBtn.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    /* ----- Stage 1: Match G, H, I ----- */
+    function renderStage1() {
+      let selectedLeft = null;
+      let selectedRight = null;
+      let matchedCount = 0;
+
+      const grid = document.createElement("div");
+      grid.className = "match-columns";
+
+      const leftCol = document.createElement("div");
+      leftCol.className = "match-col";
+      leftCol.innerHTML = `<div class="col-heading">الحرف الكبير</div>`;
+
+      const rightCol = document.createElement("div");
+      rightCol.className = "match-col";
+      rightCol.innerHTML = `<div class="col-heading">الحرف الصغير</div>`;
+
+      function tryPair() {
+        if (!selectedLeft || !selectedRight) return;
+        const cap = selectedLeft.dataset.val;
+        const sm = selectedRight.dataset.val;
+        const itemKey = "s1_" + cap;
+
+        if (cap.toLowerCase() === sm) {
+          playCorrectSound();
+          markSolved(itemKey);
+          matchedCount++;
+
+          [selectedLeft, selectedRight].forEach((el) => {
+            el.classList.remove("selected");
+            el.classList.add("matched", "bounce-pop");
+            el.disabled = true;
+            const b = document.createElement("span");
+            b.className = "match-badge";
+            b.textContent = "✓";
+            el.appendChild(b);
+          });
+
+          showHelper(`ممتاز! ${cap} مع ${sm} ⭐`, "good");
+          selectedLeft = null;
+          selectedRight = null;
+
+          if (matchedCount === STAGE1_LEFT.length) {
+            setTimeout(completeStage, 350);
+          }
+        } else {
+          playWrongSound();
+          markMistake(itemKey);
+          triggerShake(selectedLeft);
+          triggerShake(selectedRight);
+          showHelper("ليسا متطابقين، حاول مرة أخرى يا بطل! 💪", "try");
+          const lEl = selectedLeft;
+          const rEl = selectedRight;
+          selectedLeft = null;
+          selectedRight = null;
+          setTimeout(() => {
+            lEl.classList.remove("selected");
+            rEl.classList.remove("selected");
+          }, 350);
+        }
+      }
+
+      STAGE1_LEFT.forEach((letter) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "letter-tile capital";
+        btn.dataset.val = letter;
+        btn.textContent = letter;
+        btn.addEventListener("click", () => {
+          if (btn.disabled) return;
+          playPopSound(1);
+          if (selectedLeft) selectedLeft.classList.remove("selected");
+          selectedLeft = btn;
+          btn.classList.add("selected");
+          tryPair();
+        });
+        leftCol.appendChild(btn);
+      });
+
+      STAGE1_RIGHT.forEach((letter) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "letter-tile small";
+        btn.dataset.val = letter;
+        btn.textContent = letter;
+        btn.addEventListener("click", () => {
+          if (btn.disabled) return;
+          playPopSound(3);
+          if (selectedRight) selectedRight.classList.remove("selected");
+          selectedRight = btn;
+          btn.classList.add("selected");
+          tryPair();
+        });
+        rightCol.appendChild(btn);
+      });
+
+      grid.appendChild(leftCol);
+      grid.appendChild(rightCol);
+      stageBody.appendChild(grid);
+    }
+
+    /* ----- Stage 2: Match Picture to Word ----- */
+    function renderStage2() {
+      let selectedPic = null;
+      let selectedWord = null;
+      let matchedCount = 0;
+
+      const grid = document.createElement("div");
+      grid.className = "pic-match-grid";
+
+      const picCol = document.createElement("div");
+      picCol.className = "match-col";
+      picCol.innerHTML = `<div class="col-heading">اختر صورة</div>`;
+
+      const wordCol = document.createElement("div");
+      wordCol.className = "match-col";
+      wordCol.innerHTML = `<div class="col-heading">اختر الكلمة</div>`;
+
+      function tryPair() {
+        if (!selectedPic || !selectedWord) return;
+        const pid = selectedPic.dataset.id;
+        const wid = selectedWord.dataset.id;
+        const itemKey = "s2_" + pid;
+
+        if (pid === wid) {
+          playCorrectSound();
+          markSolved(itemKey);
+          matchedCount++;
+
+          [selectedPic, selectedWord].forEach((el) => {
+            el.classList.remove("selected");
+            el.classList.add("matched", "bounce-pop");
+            el.disabled = true;
+            const b = document.createElement("span");
+            b.className = "match-badge";
+            b.textContent = "★";
+            el.appendChild(b);
+          });
+
+          showHelper("أحسنت يا بطل! مطابقة صحيحة 🌟", "good");
+          selectedPic = null;
+          selectedWord = null;
+
+          if (matchedCount === STAGE2_PICS.length) {
+            setTimeout(completeStage, 350);
+          }
+        } else {
+          playWrongSound();
+          markMistake(itemKey);
+          triggerShake(selectedPic);
+          triggerShake(selectedWord);
+          showHelper("جرب كلمة أخرى تناسب الصورة! 🔎", "try");
+          const pEl = selectedPic;
+          const wEl = selectedWord;
+          selectedPic = null;
+          selectedWord = null;
+          setTimeout(() => {
+            pEl.classList.remove("selected");
+            wEl.classList.remove("selected");
+          }, 350);
+        }
+      }
+
+      STAGE2_PICS.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pic-card";
+        btn.dataset.id = item.id;
+        btn.innerHTML = item.svg;
+        btn.addEventListener("click", () => {
+          if (btn.disabled) return;
+          playPopSound(2);
+          if (selectedPic) selectedPic.classList.remove("selected");
+          selectedPic = btn;
+          btn.classList.add("selected");
+          tryPair();
+        });
+        picCol.appendChild(btn);
+      });
+
+      STAGE2_WORDS.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "word-card";
+        btn.dataset.id = item.id;
+        btn.textContent = item.label;
+        btn.addEventListener("click", () => {
+          if (btn.disabled) return;
+          playPopSound(4);
+          if (selectedWord) selectedWord.classList.remove("selected");
+          selectedWord = btn;
+          btn.classList.add("selected");
+          tryPair();
+        });
+        wordCol.appendChild(btn);
+      });
+
+      grid.appendChild(picCol);
+      grid.appendChild(wordCol);
+      stageBody.appendChild(grid);
+    }
+
+    /* ----- Stage 3: Count and Choose Number ----- */
+    function renderStage3() {
+      let solvedCount = 0;
+
+      const list = document.createElement("div");
+      list.className = "count-list";
+
+      STAGE3_ROWS.forEach((row) => {
+        const card = document.createElement("div");
+        card.className = "count-card";
+        let tapCounter = 0;
+
+        const hint = document.createElement("div");
+        hint.className = "count-hint";
+        hint.textContent = `اضغط على ${row.label} لتعدّها ثم اختر الرقم 👇`;
+        card.appendChild(hint);
+
+        const shapesWrap = document.createElement("div");
+        shapesWrap.className = "shapes-row";
+
+        for (let i = 0; i < row.count; i++) {
+          const itemBtn = document.createElement("button");
+          itemBtn.type = "button";
+          itemBtn.className = "shape-item";
+          itemBtn.innerHTML = SVGS[row.shape];
+          itemBtn.addEventListener("click", () => {
+            if (itemBtn.classList.contains("counted")) return;
+            tapCounter++;
+            playPopSound(tapCounter - 1);
+            itemBtn.classList.add("counted", "bounce-pop");
+            const numTag = document.createElement("span");
+            numTag.className = "shape-num-tag";
+            numTag.textContent = tapCounter;
+            itemBtn.appendChild(numTag);
+          });
+          shapesWrap.appendChild(itemBtn);
+        }
+        card.appendChild(shapesWrap);
+
+        const numsWrap = document.createElement("div");
+        numsWrap.className = "num-choices";
+
+        COUNT_NUMBERS.forEach((n) => {
+          const nBtn = document.createElement("button");
+          nBtn.type = "button";
+          nBtn.className = "num-btn";
+          nBtn.textContent = n;
+          nBtn.addEventListener("click", () => {
+            if (card.classList.contains("solved")) return;
+            const itemKey = "s3_" + row.id;
+
+            if (n === row.count) {
+              playCorrectSound();
+              markSolved(itemKey);
+              solvedCount++;
+              card.classList.add("solved");
+              nBtn.classList.add("correct", "bounce-pop");
+              numsWrap.querySelectorAll(".num-btn").forEach((b) => (b.disabled = true));
+              hint.textContent = `أحسنت! العدد هو ${row.count} ✓`;
+              showHelper(`رائع! عدد ${row.label} هو ${row.count} ⭐`, "good");
+
+              if (solvedCount === STAGE3_ROWS.length) {
+                setTimeout(completeStage, 350);
+              }
+            } else {
+              playWrongSound();
+              markMistake(itemKey);
+              nBtn.classList.add("wrong");
+              triggerShake(nBtn);
+              showHelper("عُدّ الأشكال مرة أخرى بهدوء! 🔢", "try");
+            }
+          });
+          numsWrap.appendChild(nBtn);
+        });
+
+        card.appendChild(numsWrap);
+        list.appendChild(card);
+      });
+
+      stageBody.appendChild(list);
+    }
+
+    /* ----- Stage 4: Missing Letter ----- */
+    function renderStage4() {
+      let solvedCount = 0;
+
+      const list = document.createElement("div");
+      list.className = "missing-list";
+
+      STAGE4_ITEMS.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "missing-card";
+
+        const pic = document.createElement("div");
+        pic.className = "missing-pic";
+        pic.innerHTML = item.svg;
+        card.appendChild(pic);
+
+        const pattern = document.createElement("div");
+        pattern.className = "word-pattern";
+        const slot = document.createElement("span");
+        slot.className = "missing-slot";
+        slot.textContent = "?";
+        const rest = document.createElement("span");
+        rest.textContent = item.suffix;
+        pattern.appendChild(slot);
+        pattern.appendChild(rest);
+        card.appendChild(pattern);
+
+        const choicesWrap = document.createElement("div");
+        choicesWrap.className = "letter-choices";
+
+        item.choices.forEach((ch) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-letter-btn";
+          btn.textContent = ch;
+          btn.addEventListener("click", () => {
+            if (card.classList.contains("solved")) return;
+            const itemKey = "s4_" + item.id;
+
+            if (ch === item.answer) {
+              playCorrectSound();
+              markSolved(itemKey);
+              solvedCount++;
+              card.classList.add("solved");
+              slot.textContent = ch;
+              slot.classList.add("filled", "bounce-pop");
+              btn.classList.add("correct");
+              choicesWrap.querySelectorAll("button").forEach((b) => (b.disabled = true));
+              showHelper(`ممتاز! الكلمة هي ${ch}${item.suffix} ⭐`, "good");
+
+              if (solvedCount === STAGE4_ITEMS.length) {
+                setTimeout(completeStage, 350);
+              }
+            } else {
+              playWrongSound();
+              markMistake(itemKey);
+              btn.classList.add("wrong");
+              triggerShake(btn);
+              showHelper("جرب حرفاً آخر يا ذكي! 💡", "try");
+            }
+          });
+          choicesWrap.appendChild(btn);
+        });
+
+        card.appendChild(choicesWrap);
+        list.appendChild(card);
+      });
+
+      stageBody.appendChild(list);
+    }
+
+    /* ----- Stage 5: Colour the Cars ----- */
+    function renderStage5() {
+      let selectedColor = null;
+      let paintedCount = 0;
+
+      const paletteBox = document.createElement("div");
+      paletteBox.className = "palette-box";
+      paletteBox.innerHTML = `<div class="palette-label">🎨 1. اختر لوناً من هنا، ثم 2. اضغط على السيارة المناسبة</div>`;
+
+      const paletteRow = document.createElement("div");
+      paletteRow.className = "palette-row";
+
+      STAGE5_COLORS.forEach((c) => {
+        const pBtn = document.createElement("button");
+        pBtn.type = "button";
+        pBtn.className = "paint-btn";
+        pBtn.style.backgroundColor = c.hex;
+        pBtn.title = c.label;
+        pBtn.textContent = "🖌️";
+        pBtn.addEventListener("click", () => {
+          playPopSound(4);
+          paletteRow.querySelectorAll(".paint-btn").forEach((b) => b.classList.remove("active"));
+          pBtn.classList.add("active");
+          selectedColor = c;
+          hideHelper();
+        });
+        paletteRow.appendChild(pBtn);
+      });
+
+      paletteBox.appendChild(paletteRow);
+      stageBody.appendChild(paletteBox);
+
+      const carsGrid = document.createElement("div");
+      carsGrid.className = "cars-grid";
+
+      STAGE5_COLORS.forEach((car) => {
+        const cCard = document.createElement("button");
+        cCard.type = "button";
+        cCard.className = "car-card";
+        cCard.innerHTML = `
+          <div class="car-svg-wrap">${getCarSvg(null)}</div>
+          <div class="car-label">${car.label}</div>
+        `;
+
+        cCard.addEventListener("click", () => {
+          if (cCard.classList.contains("painted")) return;
+
+          if (!selectedColor) {
+            playWrongSound();
+            triggerShake(paletteBox);
+            showHelper("اختر لوناً من الفرشاة بالأعلى أولاً! 🎨", "try");
+            return;
+          }
+
+          const itemKey = "s5_" + car.id;
+
+          if (selectedColor.id === car.id) {
+            playCorrectSound();
+            markSolved(itemKey);
+            paintedCount++;
+            cCard.classList.add("painted", "bounce-pop");
+            cCard.querySelector(".car-svg-wrap").innerHTML = getCarSvg(car.hex);
+            const b = document.createElement("span");
+            b.className = "match-badge";
+            b.textContent = "✓";
+            cCard.appendChild(b);
+            showHelper(`تلوين رائع! سيارة ${car.label} جميلة جداً 🚗✨`, "good");
+
+            if (paintedCount === STAGE5_COLORS.length) {
+              setTimeout(completeStage, 400);
+            }
+          } else {
+            playWrongSound();
+            markMistake(itemKey);
+            triggerShake(cCard);
+            showHelper(`انتبه! هذه السيارة تطلب اللون (${car.label}) 🎨`, "try");
+          }
+        });
+
+        carsGrid.appendChild(cCard);
+      });
+
+      stageBody.appendChild(carsGrid);
+    }
+
+    /* ========= Certificate Image Generator (Canvas PNG) ========= */
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function drawVectorStar(ctx, cx, cy, outerR, innerR, fill, stroke) {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const angle = (Math.PI / 5) * i - Math.PI / 2;
+        const r = i % 2 === 0 ? outerR : innerR;
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+      }
+    }
+
+    async function generateResultCertificate() {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) {}
+      }
+
+      const canvas = resultCanvas;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      const percent = Math.round((score / TOTAL_ITEMS) * 100);
+
+      let starsCount = 5;
+      let praise = "ممتاز يا بطل! علامة رائعة 🌟";
+      if (percent === 100) {
+        starsCount = 5;
+        praise = "ممتاز! بطل خارق وعلامة كاملة 🏆";
+      } else if (percent >= 85) {
+        starsCount = 5;
+        praise = "رائع جداً! أحسنت يا بطل 🌟";
+      } else if (percent >= 70) {
+        starsCount = 4;
+        praise = "أحسنت يا شاطر! عمل جميل 👏";
+      } else if (percent >= 50) {
+        starsCount = 3;
+        praise = "عمل جيد! استمر بالتدريب 💪";
+      } else {
+        starsCount = 2;
+        praise = "محاولة جميلة! تدرب أكثر يا بطل 🎈";
+      }
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Cute pastel rainbow gradient background
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#FF6B9D");
+      bg.addColorStop(0.5, "#8B5CF6");
+      bg.addColorStop(1, "#38BDF8");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Soft decorative bubbles
+      ctx.fillStyle = "rgba(255,255,255,0.14)";
+      ctx.beginPath(); ctx.arc(130, 120, 150, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(W - 110, H - 110, 190, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(W - 120, 150, 80, 0, Math.PI * 2); ctx.fill();
+
+      // Main white rounded certificate
+      ctx.save();
+      ctx.shadowColor = "rgba(30, 41, 59, 0.24)";
+      ctx.shadowBlur = 42;
+      ctx.shadowOffsetY = 16;
+      drawRoundedRect(ctx, 60, 60, W - 120, H - 120, 48);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.restore();
+
+      // Dashed cute inner border
+      ctx.save();
+      drawRoundedRect(ctx, 84, 84, W - 168, H - 168, 36);
+      ctx.strokeStyle = "#FBCFE8";
+      ctx.lineWidth = 5;
+      ctx.setLineDash([14, 10]);
+      ctx.stroke();
+      ctx.restore();
+
+      // Corner stars
+      drawVectorStar(ctx, 134, 134, 24, 11, "#FDE047", "#EAB308");
+      drawVectorStar(ctx, W - 134, 134, 24, 11, "#FDE047", "#EAB308");
+      drawVectorStar(ctx, 134, H - 134, 22, 10, "#7DD3FC", "#0284C7");
+      drawVectorStar(ctx, W - 134, H - 134, 22, 10, "#F9A8D4", "#DB2777");
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.direction = "rtl";
+
+      // Top Pill
+      drawRoundedRect(ctx, W / 2 - 285, 126, 570, 60, 30);
+      ctx.fillStyle = "#FEF3C7";
+      ctx.fill();
+      ctx.fillStyle = "#B45309";
+      ctx.font = "800 28px 'Cairo', 'Segoe UI', Tahoma, sans-serif";
+      ctx.fillText("مرحلة التحضيري (الروضة) • اللغة الإنجليزية", W / 2, 158);
+
+      // 5 Visual Stars Row
+      const starStartX = W / 2 - 144;
+      for (let i = 0; i < 5; i++) {
+        const filled = i < starsCount;
+        const size = i === 2 ? 42 : 34;
+        const yOff = i === 2 ? 256 : 266;
+        drawVectorStar(
+          ctx,
+          starStartX + i * 72,
+          yOff,
+          size,
+          size * 0.48,
+          filled ? "#FACC15" : "#E2E8F0",
+          filled ? "#CA8A04" : "#CBD5E1"
+        );
+      }
+
+      // Main Certificate Title
+      ctx.fillStyle = "#6D28D9";
+      ctx.font = "900 48px 'Cairo', 'Segoe UI', Tahoma, sans-serif";
+      ctx.fillText("شهادة بطل الامتحان", W / 2, 356);
+
+      // Student Name Box
+      drawRoundedRect(ctx, 145, 412, W - 290, 112, 28);
+      ctx.fillStyle = "#FDF2F8";
+      ctx.fill();
+      ctx.strokeStyle = "#FBCFE8";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = "#9D174D";
+      ctx.font = "700 25px 'Cairo', 'Segoe UI', Tahoma, sans-serif";
+      ctx.fillText("اسم البطل / البطلة", W / 2, 446);
+
+      ctx.fillStyle = "#1E293B";
+      ctx.font = "900 42px 'Cairo', 'Segoe UI', Tahoma, sans-serif";
+      ctx.fillText(studentName, W / 2, 494);
+
+      // Score Card Banner
+      drawRoundedRect(ctx, 145, 558, W - 290, 178, 32);
+      const scoreGrad = ctx.createLinearGradient(145, 558, W - 145, 736);
+      scoreGrad.addColorStop(0, "#EC4899");
+      scoreGrad.addColorStop(1, "#8B5CF6");
+      ctx.fillStyle = scoreGrad;
+      ctx.fill();
+
+      // Divider
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(W / 2, 592);
+      ctx.lineTo(W / 2, 702);
+      ctx.stroke();
+
+      // Left: Percentage
+      ctx.direction = "ltr";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 68px 'Fredoka', 'Cairo', sans-serif";
+      ctx.fillText(`${percent}%`, W / 2 - 195, 630);
+      ctx.direction = "rtl";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
+      ctx.font = "700 26px 'Cairo', 'Segoe UI', Tahoma, sans-serif";
+      ctx.fillText("النسبة المئوية", W / 2 - 195, 694);
+
+      // Right: Score
+      ctx.direction = "ltr";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 68px 'Fredoka', 'Cairo', sans-serif";
+      ctx.fillText(`${score} / ${TOTAL_ITEMS}`, W / 2 + 195, 630);
+      ctx.direction = "rtl";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
+      ctx.font = "700 26px 'Cairo', 'Segoe UI', Tahoma, sans-serif";
+      ctx.fillText("الدرجة", W / 2 + 195, 694);
+
+      // Praise Text
+      ctx.fillStyle = "#15803D";
+      ctx.font = "800 34px 'Cairo', 'Segoe UI', Tahoma, sans-serif";
+      ctx.fillText(praise, W / 2, 788);
+
+      // Prominent Teacher Credit Banner
+      drawRoundedRect(ctx, 145, 836, W - 290, 128, 30);
+      const creditGrad = ctx.createLinearGradient(145, 836, W - 145, 964);
+      creditGrad.addColorStop(0, "#FDF2F8");
+      creditGrad.addColorStop(0.5, "#EDE9FE");
+      creditGrad.addColorStop(1, "#E0F2FE");
+      ctx.fillStyle = creditGrad;
+      ctx.fill();
+      ctx.strokeStyle = "#F472B6";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.fillStyle = "#6D28D9";
+      ctx.font = "800 28px 'Cairo', 'Segoe UI', Tahoma, sans-serif";
+      ctx.fillText("✨ إعداد المعلمة ✨", W / 2, 874);
+
+      ctx.fillStyle = "#BE185D";
+      ctx.font = "900 46px 'Cairo', 'Segoe UI', Tahoma, sans-serif";
+      ctx.fillText("شيرين الجمعة", W / 2, 928);
+
+      resultDataUrl = canvas.toDataURL("image/png");
+      resultImgPreview.src = resultDataUrl;
+
+      resultBlob = await new Promise((resolve) => {
+        canvas.toBlob((blob) => resolve(blob), "image/png");
+      });
+    }
+
+    /* ========= Cute Confetti Celebration ========= */
+    function launchConfetti() {
+      confettiCanvas.classList.remove("hidden");
+      const ctx = confettiCanvas.getContext("2d");
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+
+      const colors = ["#FF6B9D", "#FBBF24", "#38BDF8", "#4ADE80", "#A78BFA", "#FB923C"];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: Math.random() * confettiCanvas.width,
+        y: Math.random() * -confettiCanvas.height * 0.7,
+        w: 8 + Math.random() * 8,
+        h: 6 + Math.random() * 8,
+        vy: 2.5 + Math.random() * 3.5,
+        vx: (Math.random() - 0.5) * 2.5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.16,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      cancelAnimationFrame(confettiAnimId);
+
+      function tick() {
+        frames++;
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (frames < 170) {
+          confettiAnimId = requestAnimationFrame(tick);
+        } else {
+          confettiCanvas.classList.add("hidden");
+        }
+      }
+      tick();
+    }
+
+    async function showResultScreen() {
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      shareToast.classList.add("hidden");
+      playStageClearSound();
+      launchConfetti();
+      await generateResultCertificate();
+    }
+
+    function showShareToast(msg) {
+      shareToast.textContent = msg;
+      shareToast.classList.remove("hidden");
+      clearTimeout(showShareToast._t);
+      showShareToast._t = setTimeout(() => shareToast.classList.add("hidden"), 4000);
+    }
+
+    function downloadResultImage() {
+      if (!resultDataUrl) return;
+      const a = document.createElement("a");
+      const safe = studentName.replace(/[^\u0600-\u06FFa-zA-Z0-9_-]+/g, "_");
+      a.download = `شهادة_${safe || "البطل"}.png`;
+      a.href = resultDataUrl;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showShareToast("تم حفظ صورة النتيجة على جهازك ✅");
+    }
+
+    async function shareResultImage() {
+      if (!resultBlob) await generateResultCertificate();
+      const file = new File([resultBlob], "kg-quiz-result.png", { type: "image/png" });
+
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: "نتيجة امتحان التحضيري - اللغة الإنجليزية",
+            text: `نتيجة البطل ${studentName}: ${score} من ${TOTAL_ITEMS}`
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      downloadResultImage();
+      showShareToast("تم حفظ الصورة! يمكنك إرسالها الآن عبر واتساب أو أي تطبيق 📲");
+    }
+
+    /* ========= Event Listeners ========= */
+    soundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = soundEnabled ? "🔊" : "🔇";
+      soundBtn.classList.toggle("muted", !soundEnabled);
+    });
+
+    startBtn.addEventListener("click", startQuiz);
+    nameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") startQuiz();
+    });
+
+    nextStageBtn.addEventListener("click", () => {
+      if (currentStage < 4) {
+        currentStage++;
+        renderStage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        showResultScreen();
+      }
+    });
+
+    shareImgBtn.addEventListener("click", shareResultImage);
+    downloadImgBtn.addEventListener("click", downloadResultImage);
+
+    restartBtn.addEventListener("click", () => {
+      resultScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+      nameInput.value = studentName;
+      nameInput.focus();
+    });
+  </script>
+</body>
+</html>
